@@ -248,6 +248,71 @@ namespace GoCardless.Services
                 customiseRequestMessage
             );
         }
+
+        /// <summary>
+        /// Submits the date of birth of a customer, in response to a
+        /// <c>request_for_information_required</c>
+        /// event. Only available to organisations enabled for this by
+        /// GoCardless, and only with an API key.
+        /// Returns the customer. Submitting again when a date of birth is
+        /// already held for the
+        /// customer also returns 200 and changes nothing, so the event can be
+        /// handled idempotently.
+        ///
+        /// This fails with:
+        ///
+        /// <ul>
+        /// <li>
+        /// <c>date_of_birth_not_requested</c> if no date of birth has been
+        /// requested for the customer, or
+        /// the organisation is not enabled.</li>
+        /// <li>
+        /// <c>date_of_birth_request_closed</c> if the request has finished
+        /// (answered, expired or cancelled).</li>
+        /// <li>
+        /// <c>validation_failed</c> if the date is in the future or before
+        /// 1900-01-01.</li>
+        /// <li>
+        /// an <c>invalid_api_usage</c> error (422) on <c>date_of_birth</c> if
+        /// the date is not a valid ISO 8601
+        /// calendar date (YYYY-MM-DD).</li>
+        /// <li>
+        /// an <c>invalid_api_usage</c> error (400, invalid document structure)
+        /// if the request contains any
+        /// field other than <c>date_of_birth</c>.</li>
+        /// </ul>
+        /// </summary>
+        /// <param name="identity">
+        /// Unique identifier, beginning with "CU".
+        /// </param>
+        /// <param name="request">An optional `CustomerSubmitDateOfBirthRequest` representing the body for this submit_date_of_birth request.</param>
+        /// <param name="customiseRequestMessage">An optional `RequestSettings` allowing you to configure the request</param>
+        /// <returns>A single customer resource</returns>
+        public Task<CustomerResponse> SubmitDateOfBirthAsync(
+            string identity,
+            CustomerSubmitDateOfBirthRequest request = null,
+            RequestSettings customiseRequestMessage = null
+        )
+        {
+            request = request ?? new CustomerSubmitDateOfBirthRequest();
+            if (string.IsNullOrWhiteSpace(identity))
+                throw new ArgumentException(nameof(identity));
+
+            var urlParams = new List<KeyValuePair<string, object>>
+            {
+                new KeyValuePair<string, object>("identity", identity),
+            };
+
+            return _goCardlessClient.ExecuteAsync<CustomerResponse>(
+                "POST",
+                "/customers/:identity/date_of_birth",
+                urlParams,
+                request,
+                null,
+                "data",
+                customiseRequestMessage
+            );
+        }
     }
 
     /// <summary>
@@ -735,6 +800,48 @@ namespace GoCardless.Services
     /// reversed, so please use with care.</p>
     /// </summary>
     public class CustomerRemoveRequest { }
+
+    /// <summary>
+    /// Submits the date of birth of a customer, in response to a
+    /// <c>request_for_information_required</c>
+    /// event. Only available to organisations enabled for this by GoCardless,
+    /// and only with an API key.
+    /// Returns the customer. Submitting again when a date of birth is already
+    /// held for the
+    /// customer also returns 200 and changes nothing, so the event can be
+    /// handled idempotently.
+    ///
+    /// This fails with:
+    ///
+    /// <ul>
+    /// <li>
+    /// <c>date_of_birth_not_requested</c> if no date of birth has been
+    /// requested for the customer, or
+    /// the organisation is not enabled.</li>
+    /// <li>
+    /// <c>date_of_birth_request_closed</c> if the request has finished
+    /// (answered, expired or cancelled).</li>
+    /// <li>
+    /// <c>validation_failed</c> if the date is in the future or before
+    /// 1900-01-01.</li>
+    /// <li>
+    /// an <c>invalid_api_usage</c> error (422) on <c>date_of_birth</c> if the
+    /// date is not a valid ISO 8601
+    /// calendar date (YYYY-MM-DD).</li>
+    /// <li>
+    /// an <c>invalid_api_usage</c> error (400, invalid document structure) if
+    /// the request contains any
+    /// field other than <c>date_of_birth</c>.</li>
+    /// </ul>
+    /// </summary>
+    public class CustomerSubmitDateOfBirthRequest
+    {
+        /// <summary>
+        /// Customer's date of birth, in ISO 8601 format (YYYY-MM-DD).
+        /// </summary>
+        [JsonProperty("date_of_birth")]
+        public string DateOfBirth { get; set; }
+    }
 
     /// <summary>
     /// An API response for a request returning a single customer.

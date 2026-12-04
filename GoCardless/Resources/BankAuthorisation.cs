@@ -25,7 +25,7 @@ namespace GoCardless.Resources
     public class BankAuthorisation
     {
         /// <summary>
-        /// Type of authorisation, can be either 'mandate' or 'payment'.
+        /// Type of authorisation, can be 'mandate', 'payment' or 'ais'.
         /// </summary>
         [JsonProperty("authorisation_type")]
         public BankAuthorisationAuthorisationType? AuthorisationType { get; set; }
@@ -121,7 +121,7 @@ namespace GoCardless.Resources
     }
 
     /// <summary>
-    /// Type of authorisation, can be either 'mandate' or 'payment'.
+    /// Type of authorisation, can be 'mandate', 'payment' or 'ais'.
     /// </summary>
     [JsonConverter(typeof(GcStringEnumConverter), (int)Unknown)]
     public enum BankAuthorisationAuthorisationType
@@ -137,6 +137,10 @@ namespace GoCardless.Resources
         /// <summary>`authorisation_type` with a value of "payment"</summary>
         [EnumMember(Value = "payment")]
         Payment,
+
+        /// <summary>`authorisation_type` with a value of "ais"</summary>
+        [EnumMember(Value = "ais")]
+        Ais,
     }
 
     /// <summary>

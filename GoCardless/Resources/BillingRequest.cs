@@ -339,6 +339,10 @@ namespace GoCardless.Resources
         /// <summary>`adapter` with a value of "bank_pay_recurring"</summary>
         [EnumMember(Value = "bank_pay_recurring")]
         BankPayRecurring,
+
+        /// <summary>`adapter` with a value of "ais"</summary>
+        [EnumMember(Value = "ais")]
+        Ais,
     }
 
     /// <summary>
@@ -358,6 +362,10 @@ namespace GoCardless.Resources
         /// <summary>`authorisation_type` with a value of "mandate"</summary>
         [EnumMember(Value = "mandate")]
         Mandate,
+
+        /// <summary>`authorisation_type` with a value of "ais"</summary>
+        [EnumMember(Value = "ais")]
+        Ais,
     }
 
     /// <summary>
