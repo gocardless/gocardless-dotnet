@@ -55,9 +55,9 @@ namespace GoCardless.Resources
         /// verification scheme, the account not being eligible for verification
         /// (e.g. the account holder has opted out), or the bank details not
         /// being resolvable, among others.</li>
-        /// <li><c>null</c>: Verification was not triggered. Either PNV is not
-        /// supported for the scheme, or PNV feature is disabled for your
-        /// organisation.</li>
+        /// <li><c>null</c>: No check was performed, because the scheme does not
+        /// support Payer Name Verification or no account holder name was
+        /// provided.</li>
         /// </ul>
         /// </summary>
         [JsonProperty("payer_name_verification_result")]
@@ -128,8 +128,8 @@ namespace GoCardless.Resources
     /// participating in the verification scheme, the account not being eligible for verification
     /// (e.g. the account holder has opted out), or the bank details not being resolvable, among
     /// others.</li>
-    /// <li><c>null</c>: Verification was not triggered. Either PNV is not supported for the scheme,
-    /// or PNV feature is disabled for your organisation.</li>
+    /// <li><c>null</c>: No check was performed, because the scheme does not support Payer Name
+    /// Verification or no account holder name was provided.</li>
     /// </ul>
     /// </summary>
     [JsonConverter(typeof(GcStringEnumConverter), (int)Unknown)]
