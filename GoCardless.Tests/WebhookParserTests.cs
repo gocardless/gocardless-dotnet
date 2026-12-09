@@ -31,6 +31,39 @@ namespace GoCardless.Tests
         }
 
         [Test]
+        public void ShouldThrowWithMissingSignature()
+        {
+            Assert.Throws<InvalidSignatureException>(
+                (Action)(() => WebhookParser.Parse(body, key, null))
+            );
+        }
+
+        [Test]
+        public void ShouldThrowWithNonAsciiSignature()
+        {
+            Assert.Throws<InvalidSignatureException>(
+                (Action)(() => WebhookParser.Parse(body, key, "caf\u00e9"))
+            );
+        }
+
+        [Test]
+        public void ShouldThrowWithEmptySecret()
+        {
+            var forgedSignature = BitConverter
+                .ToString(
+                    new System.Security.Cryptography.HMACSHA256(new byte[0]).ComputeHash(
+                        System.Text.Encoding.UTF8.GetBytes(body)
+                    )
+                )
+                .Replace("-", "")
+                .ToLower();
+
+            Assert.Throws<ArgumentException>(
+                (Action)(() => WebhookParser.Parse(body, "", forgedSignature))
+            );
+        }
+
+        [Test]
         public void ShouldThrowWithEqualLengthInvalidSignature()
         {
             // Same length as a real HMAC-SHA256 hex digest (64 chars) but wrong, to

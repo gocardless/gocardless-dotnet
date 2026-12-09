@@ -95,6 +95,11 @@ namespace GoCardless
 
         private void verifySignature()
         {
+            if (string.IsNullOrEmpty(_webhookSecret))
+            {
+                throw new ArgumentException("Webhook secret must not be empty", "webhookSecret");
+            }
+
             var hmac256 = new HMACSHA256(Encoding.UTF8.GetBytes(_webhookSecret));
             var computedSignature = hmac256.ComputeHash(Encoding.UTF8.GetBytes(_body));
             var result = BitConverter.ToString(computedSignature).Replace("-", "").ToLower();
