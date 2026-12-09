@@ -1,6 +1,16 @@
 <!-- This file is generated, please add to it using `knope document-change` in the client-library-templates repo -->
 # Changelog
 
+## 11.6.1 (2026-12-09)
+
+### Fixes
+
+#### Reject an empty webhook secret when verifying webhook signatures
+
+Previously, verifying a webhook with an empty secret (for example because the environment
+variable holding it was set but empty) computed the HMAC with an empty key, which anyone
+can do, so a forged webhook would be accepted. An empty secret is now rejected with an error.
+
 ## 11.6.0 (2026-12-04)
 
 ### Features
