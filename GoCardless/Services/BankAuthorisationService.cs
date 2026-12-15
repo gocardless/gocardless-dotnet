@@ -155,6 +155,9 @@ namespace GoCardless.Services
         ///
         /// Defaults to
         /// <c>https://pay.gocardless.com/billing/static/thankyou</c>.
+        ///
+        /// Any other query parameters included in the URL are subject to change
+        /// and are intended for internal GoCardless use only.
         /// </summary>
         [JsonProperty("redirect_uri")]
         public string RedirectUri { get; set; }
