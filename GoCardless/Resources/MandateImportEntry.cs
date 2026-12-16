@@ -61,6 +61,16 @@ namespace GoCardless.Resources
         public MandateImportEntryLinks Links { get; set; }
 
         /// <summary>
+        /// The reference of the mandate which was created when the mandate
+        /// import was processed.
+        /// Use it, together with <c>links[mandate]</c>, to match each entry to
+        /// its new GoCardless mandate.
+        /// <c>null</c> if the entry has not been processed successfully.
+        /// </summary>
+        [JsonProperty("mandate_reference")]
+        public string MandateReference { get; set; }
+
+        /// <summary>
         /// Per-resource processing errors
         /// </summary>
         [JsonProperty("processing_errors")]
