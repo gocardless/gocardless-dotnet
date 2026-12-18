@@ -86,6 +86,13 @@ namespace GoCardless.Services
         /// included as a debit item in a payout, thereby settling the late failure.</li>
         /// <li><c>payment_submitted</c>: Transitions a payment to <c>submitted</c>, without
         /// proceeding any further. It must start in the <c>pending_submission</c> state.</li>
+        /// <li><c>payment_held_for_screening</c>: Simulates GoCardless pausing a payment because we
+        /// need your customer's date of birth. The payment is put on hold and a
+        /// <c>request_for_information_required</c> event is sent, so you can test how your
+        /// integration asks for and submits it. The payment must start in the
+        /// <c>pending_submission</c> state, and its customer must not already have a date of birth.
+        /// Send the date of birth with <c>POST /customers/{id}/date_of_birth</c> to answer the
+        /// request.</li>
         /// <li><c>mandate_activated</c>: Transitions a mandate through to <c>activated</c>, having
         /// been submitted to the banks and set up successfully. It must start in the
         /// <c>pending_submission</c> or <c>submitted</c> state. Not compatible with ACH, BECS,
@@ -148,6 +155,13 @@ namespace GoCardless.Services
         /// either the <c>pending_submission</c>, <c>submitted</c>, or <c>paid</c> state.</li>
         /// <li><c>refund_returned</c>: Transitions a refund to <c>refund_returned</c>. The refund
         /// must start in <c>pending_submission</c>.</li>
+        /// <li><c>refund_held_for_screening</c>: Simulates GoCardless pausing a refund because we
+        /// need your customer's date of birth. The refund is put on hold and a
+        /// <c>request_for_information_required</c> event is sent, so you can test how your
+        /// integration asks for and submits it. The refund must start in the
+        /// <c>pending_submission</c> state, and its customer must not already have a date of birth.
+        /// Send the date of birth with <c>POST /customers/{id}/date_of_birth</c> to answer the
+        /// request.</li>
         /// <li><c>payout_bounced</c>: Transitions a payout to <c>bounced</c>. It must start in the
         /// <c>paid</c> state.</li>
         /// <li><c>billing_request_fulfilled</c>: Authorises the billing request, and then fulfils
