@@ -584,6 +584,8 @@ namespace GoCardless.Services
         /// signed by the second customer</li>
         /// <li><c>pending_submission</c>: the mandate has not yet been
         /// submitted to the customer's bank</li>
+        /// <li><c>pending_migration</c>: the mandate has been migrated to
+        /// GoCardless and is waiting submission</li>
         /// <li><c>submitted</c>: the mandate has been submitted to the
         /// customer's bank but has not been processed yet</li>
         /// <li><c>active</c>: the mandate has been successfully set up by the
@@ -642,6 +644,10 @@ namespace GoCardless.Services
             /// <summary>`status` with a value of "suspended_by_payer"</summary>
             [EnumMember(Value = "suspended_by_payer")]
             SuspendedByPayer,
+
+            /// <summary>`status` with a value of "pending_migration"</summary>
+            [EnumMember(Value = "pending_migration")]
+            PendingMigration,
         }
     }
 
