@@ -19,17 +19,11 @@ namespace GoCardless.Resources
     /// href="https://docs.gocardless.com/docs/api-reference/events/outbound-payment">changes</a>.
     ///
     /// <h4>Rate limiting</h4>
-    /// Two rate limits apply to the Outbound Payments APIs:
-    ///
-    /// <ul>
-    /// <li>All POST Outbound Payment endpoints (create, withdraw, approve,
-    /// cancel and etc.) share a single rate-limit group of 300 requests per
-    /// minute. As initiating a payment typically requires two API calls (one to
-    /// create the payment and one to approve it), this allows you to add
-    /// approximately 150 outbound payments per minute.</li>
-    /// <li>All remaining Outbound Payment endpoints are limited to 500 requests
-    /// per minute.</li>
-    /// </ul>
+    /// Outbound Payment endpoints are subject to the <a
+    /// href="https://docs.gocardless.com/docs/api-reference/limits">default API
+    /// rate limit</a> of 1,600 requests per minute. As initiating a payment
+    /// typically takes two API calls (create and approve), this allows
+    /// approximately 800 outbound payments per minute by default.
     /// </summary>
     public class OutboundPayment
     {
